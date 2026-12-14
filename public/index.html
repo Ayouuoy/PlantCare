@@ -1,0 +1,67 @@
+<form class="card" action="/calculate" method="post">
+  <h1>Watering calculator</h1>
+  {{warning}}
+  <fieldset>
+    <legend>Plant type</legend>
+    <div class="plants">
+      <label>
+        <input type="radio" name="plantType" value="succulent" required {{succulent}}>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M16 31V11a4 4 0 0 1 8 0v12q5 0 5-5v-3a3 3 0 0 1 6 0v4q0 9-11 10v2M16 24Q6 24 6 16v-3a3 3 0 0 1 6 0v3q0 3 4 3M11 31h18M15 35h10"/>
+          <path d="M20 12v4m0 5v5M17 7l-2-3m5 2V2m3 5 2-3"/>
+        </svg>
+        Succulent
+      </label>
+      <label>
+        <input type="radio" name="plantType" value="tropical" required {{tropical}}>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M12 28C4 26 4 20 6 16l7 1-5-5q3-4 8-5l4 8-1-9C25 3 33 5 35 5c0 4 1 10-2 15l-9-1 7 4q-2 4-6 6l-7-4 4 6q-7 4-10-3Z"/>
+          <path d="M4 36 28 12"/>
+        </svg>
+        Tropical
+      </label>
+      <label>
+        <input type="radio" name="plantType" value="herb" required {{herb}}>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M17 36q3-9 4-22m0 1Q17 6 29 3q1 10-8 12ZM20 23Q8 23 7 10q12 1 13 13ZM19 29q3-12 16-11-2 12-16 11ZM18 32Q8 34 4 24q10-2 14 8Z"/>
+        </svg>
+        Herb
+      </label>
+    </div>
+    {{plantTypeError}}
+  </fieldset>
+
+  <div class="fields">
+    <label>Pot volume
+      <span class="measure">
+        <input name="potVolumeL" type="number" min="0.01" max="1000" step="any" required value="{{potVolumeL}}">
+        <span>L</span>
+      </span>
+      {{potVolumeLError}}
+    </label>
+    <label>Air temperature
+      <span class="measure">
+        <input name="temperature" type="number" min="-50" max="60" step="any" required value="{{temperature}}">
+        <span>°C</span>
+      </span>
+      {{temperatureError}}
+    </label>
+    <label>Location
+      <select name="location" required>
+        <option value="">Choose</option>
+        <option value="indoor" {{indoor}}>Indoor</option>
+        <option value="outdoor" {{outdoor}}>Outdoor</option>
+      </select>
+      {{locationError}}
+    </label>
+    <label>Rain expected?
+      <select name="rainExpected" required>
+        <option value="">Choose</option>
+        <option value="no" {{no}}>No</option>
+        <option value="yes" {{yes}}>Yes</option>
+      </select>
+      {{rainExpectedError}}
+    </label>
+  </div>
+  <button type="submit">Calculate watering <span aria-hidden="true">→</span></button>
+</form>
