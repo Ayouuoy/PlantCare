@@ -1,0 +1,15 @@
+{
+  "name": "wt2-22-zhumabay",
+  "version": "1.0.0",
+  "description": "Watering calculator for Plant Care and Smart Garden",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Zhumabay Aikyn",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {}
+}
