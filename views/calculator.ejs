@@ -1,0 +1,27 @@
+<%- include('partials/header', { title: 'Watering calculator', active: 'Calculator' }) %>
+<section class="calculator">
+  <div>
+    <h1>Watering calculator</h1>
+    <form action="/calculator" method="get">
+      <div class="fields">
+        <%- include('partials/fields', { labels: {
+          plantType: 'Plant type', potVolumeL: 'Pot volume (L)', temperature: 'Temperature (°C)',
+          location: 'Location', rainExpected: 'Rain expected?'
+        } }) %>
+        <button>Calculate</button>
+      </div>
+    </form>
+    <% if (result) { %>
+      <% const categories = { normal: 'Normal watering', extra: 'Extra water', skip: 'Skip watering' } %>
+      <div class="notice <%= result.category %>">
+        <strong><%= categories[result.category] %></strong>
+        <p><%= result.waterMl %> mL ·
+          <% if (result.category === 'skip') { %>Check again tomorrow
+          <% } else { %>Every <%= result.intervalDays %> days<% } %>
+        </p>
+      </div>
+    <% } %>
+  </div>
+  <img src="/monstera.jpg" alt="Potted monstera">
+</section>
+<%- include('partials/footer') %>
