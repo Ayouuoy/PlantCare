@@ -1,0 +1,112 @@
+[
+  {
+    "id": "310ed506-1c91-4379-877d-707d10980f51",
+    "nickname": "Olive",
+    "species": "Monstera deliciosa",
+    "location": "indoor",
+    "potVolumeL": 8,
+    "lastWateredAt": "2026-12-13",
+    "sunlight": "medium",
+    "createdAt": "2026-11-10T09:30:00.000Z",
+    "updatedAt": "2026-12-13T12:00:00.000Z"
+  },
+  {
+    "id": "59b4c550-ccf5-4303-8447-61d3fbcbf77b",
+    "nickname": "Misty",
+    "species": "Boston fern",
+    "location": "indoor",
+    "potVolumeL": 3.5,
+    "lastWateredAt": "2026-12-15",
+    "sunlight": "medium",
+    "createdAt": "2026-11-11T09:30:00.000Z",
+    "updatedAt": "2026-12-15T12:00:00.000Z"
+  },
+  {
+    "id": "3d505175-5d1a-4669-b866-07611f6e26cf",
+    "nickname": "Basil",
+    "species": "Sweet basil",
+    "location": "outdoor",
+    "potVolumeL": 2,
+    "lastWateredAt": "2026-12-16",
+    "sunlight": "high",
+    "createdAt": "2026-11-12T09:30:00.000Z",
+    "updatedAt": "2026-12-16T12:00:00.000Z"
+  },
+  {
+    "id": "e408e648-a2b3-4d6a-aa0f-eb0b7c537988",
+    "nickname": "Sunny",
+    "species": "Dwarf sunflower",
+    "location": "outdoor",
+    "potVolumeL": 10,
+    "lastWateredAt": "2026-12-14",
+    "sunlight": "high",
+    "createdAt": "2026-11-13T09:30:00.000Z",
+    "updatedAt": "2026-12-14T12:00:00.000Z"
+  },
+  {
+    "id": "902a6791-5001-43fe-ad85-c85013e05ba4",
+    "nickname": "Pearl",
+    "species": "Peace lily",
+    "location": "indoor",
+    "potVolumeL": 4,
+    "lastWateredAt": "2026-12-14",
+    "sunlight": "low",
+    "createdAt": "2026-11-14T09:30:00.000Z",
+    "updatedAt": "2026-12-14T12:00:00.000Z"
+  },
+  {
+    "id": "bf6a289b-0777-4273-a6dd-da8ed4b08b89",
+    "nickname": "Ruby",
+    "species": "Ficus elastica",
+    "location": "indoor",
+    "potVolumeL": 12,
+    "lastWateredAt": "2026-12-10",
+    "sunlight": "medium",
+    "createdAt": "2026-11-15T09:30:00.000Z",
+    "updatedAt": "2026-12-10T12:00:00.000Z"
+  },
+  {
+    "id": "6fa34c8c-b536-4301-9260-edffe104d1f8",
+    "nickname": "Zhumabay Aikyn’s Aloe",
+    "species": "Aloe vera",
+    "location": "indoor",
+    "potVolumeL": 2.5,
+    "lastWateredAt": "2026-12-05",
+    "sunlight": "high",
+    "createdAt": "2026-11-16T09:30:00.000Z",
+    "updatedAt": "2026-12-05T12:00:00.000Z"
+  },
+  {
+    "id": "3b356776-241b-4847-85be-3f9b940434af",
+    "nickname": "Ivy",
+    "species": "English ivy",
+    "location": "indoor",
+    "potVolumeL": 1.5,
+    "lastWateredAt": "2026-12-12",
+    "sunlight": "low",
+    "createdAt": "2026-11-17T09:30:00.000Z",
+    "updatedAt": "2026-12-12T12:00:00.000Z"
+  },
+  {
+    "id": "542ce30e-7625-4d60-a08c-4b5945c5b4d9",
+    "nickname": "Rosie",
+    "species": "Rosemary",
+    "location": "outdoor",
+    "potVolumeL": 5,
+    "lastWateredAt": "2026-12-11",
+    "sunlight": "high",
+    "createdAt": "2026-11-18T09:30:00.000Z",
+    "updatedAt": "2026-12-11T12:00:00.000Z"
+  },
+  {
+    "id": "014870e9-468f-4caa-a3df-2eb63c855109",
+    "nickname": "Fern",
+    "species": "Bird’s nest fern",
+    "location": "indoor",
+    "potVolumeL": 3,
+    "lastWateredAt": "2026-12-16",
+    "sunlight": "medium",
+    "createdAt": "2026-11-19T09:30:00.000Z",
+    "updatedAt": "2026-12-16T12:00:00.000Z"
+  }
+]
