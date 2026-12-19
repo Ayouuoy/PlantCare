@@ -1,0 +1,67 @@
+<%- include('../partials/header', { title: 'My plants', active: 'Plants' }) %>
+<div class="bar heading">
+  <h1>My plants</h1>
+  <a href="/plants/new" class="button">+ Add plant</a>
+</div>
+<% if (message) { %><p class="notice" role="status"><%= message %></p><% } %>
+<form class="filters" action="/plants" method="get">
+  <label>Search
+    <input type="search" name="q" maxlength="100" placeholder="Nickname or species" value="<%= filters.q %>">
+  </label>
+  <label>Location
+    <select name="location">
+      <option value="">All locations</option>
+      <option value="indoor" <%= filters.location === 'indoor' ? 'selected' : '' %>>Indoor</option>
+      <option value="outdoor" <%= filters.location === 'outdoor' ? 'selected' : '' %>>Outdoor</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select name="sort">
+      <% const fields = { nickname: 'Nickname', species: 'Species', potVolumeL: 'Pot volume', lastWateredAt: 'Last watered' } %>
+      <% for (const [key, name] of Object.entries(fields)) { %>
+        <option value="<%= key %>" <%= filters.sort === key ? 'selected' : '' %>><%= name %></option>
+      <% } %>
+    </select>
+  </label>
+  <label>Order
+    <select name="order">
+      <option value="asc" <%= filters.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+      <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>Descending</option>
+    </select>
+  </label>
+  <label>Per page
+    <input type="number" name="limit" min="1" max="100" step="1" value="<%= filters.limit %>" required>
+  </label>
+  <button>Apply</button>
+  <a href="/plants">Clear</a>
+</form>
+<% if (plants.length) { %>
+  <table>
+    <thead>
+      <tr><th>Plant</th><th>Location</th><th>Sunlight</th><th>Pot volume</th><th>Last watered</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% for (const plant of plants) { %>
+        <tr>
+          <td><a href="/plants/<%= plant.id %>"><%= plant.nickname %></a><small><%= plant.species %></small></td>
+          <td data-label="Location"><span class="tag <%= plant.location %>"><%= plant.location %></span></td>
+          <td data-label="Sunlight" class="capitalize"><%= plant.sunlight %></td>
+          <td data-label="Pot volume"><%= plant.potVolumeL %> L</td>
+          <td data-label="Last watered"><%= plant.lastWateredAt %></td>
+          <td><a href="/plants/<%= plant.id %>" aria-label="View <%= plant.nickname %>">View →</a></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+<% } else { %>
+  <p>No plants on this page. <a href="/plants">Show all plants</a></p>
+<% } %>
+<div class="bar pagination">
+  <span><%= total %> <%= total === 1 ? 'plant' : 'plants' %></span>
+  <div class="actions">
+    <% if (filters.page > 1) { %><a href="<%= pageLink(Math.min(pages, filters.page - 1)) %>">Previous</a><% } %>
+    <% if (filters.page <= pages) { %>Page <%= filters.page %> of <%= pages %><% } %>
+    <% if (filters.page < pages) { %><a href="<%= pageLink(filters.page + 1) %>">Next</a><% } %>
+  </div>
+</div>
+<%- include('../partials/footer') %>

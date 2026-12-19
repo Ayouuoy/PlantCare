@@ -1,0 +1,20 @@
+<% const title = item ? 'Edit plant' : 'Add plant' %>
+<% const url = item ? '/plants/' + item.id : '/plants' %>
+<%- include('../partials/header', { title, active: 'Plants' }) %>
+<section class="narrow">
+  <a class="back" href="/plants">← My plants</a>
+  <h1><%= title %></h1>
+  <form action="<%= url %>" method="post">
+    <div class="fields">
+      <%- include('../partials/fields', { labels: {
+        nickname: 'Nickname', species: 'Species', location: 'Location',
+        sunlight: 'Sunlight', potVolumeL: 'Pot volume (L)', lastWateredAt: 'Last watered'
+      } }) %>
+    </div>
+    <div class="actions">
+      <button><%= item ? 'Save changes' : 'Add plant' %></button>
+      <a href="<%= url %>">Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

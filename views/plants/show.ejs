@@ -1,0 +1,21 @@
+<%- include('../partials/header', { title: item.nickname, active: 'Plants' }) %>
+<section class="narrow">
+  <a class="back" href="/plants">← My plants</a>
+  <% if (message) { %><p class="notice" role="status"><%= message %></p><% } %>
+  <h1><%= item.nickname %></h1>
+  <p class="species"><%= item.species %></p>
+  <dl>
+    <dt>Location</dt><dd><span class="tag <%= item.location %>"><%= item.location %></span></dd>
+    <dt>Sunlight</dt><dd class="capitalize"><%= item.sunlight %></dd>
+    <dt>Pot volume</dt><dd><%= item.potVolumeL %> L</dd>
+    <dt>Last watered</dt><dd><%= item.lastWateredAt %></dd>
+  </dl>
+  <div class="bar">
+    <a href="/plants/<%= item.id %>/edit" class="button">Edit plant</a>
+    <form id="delete-form" method="post" action="/plants/<%= item.id %>/delete">
+      <button class="danger">Delete plant</button>
+    </form>
+  </div>
+</section>
+<script src="/confirm.js"></script>
+<%- include('../partials/footer') %>
