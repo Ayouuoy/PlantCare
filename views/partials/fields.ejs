@@ -1,0 +1,28 @@
+<% for (const [name, label] of Object.entries(labels)) { %>
+  <% const rule = schema[name] %>
+  <label><%= label %>
+    <% if (rule.type === 'enum') { %>
+      <select name="<%= name %>" required aria-invalid="<%= !!errors[name] %>">
+        <option value="">Choose an option</option>
+        <% if (errors[name] && values[name] && !rule.options.includes(values[name])) { %>
+          <option value="<%= values[name] %>" selected disabled><%= values[name] %></option>
+        <% } %>
+        <% for (const option of rule.options) { %>
+          <option value="<%= option %>" <%= values[name] === option ? 'selected' : '' %>>
+            <%= option[0].toUpperCase() + option.slice(1) %>
+          </option>
+        <% } %>
+      </select>
+    <% } else if (rule.type === 'string') { %>
+      <input name="<%= name %>" type="text" value="<%= values[name] %>" required
+        minlength="<%= rule.min %>" maxlength="<%= rule.max %>" aria-invalid="<%= !!errors[name] %>">
+    <% } else if (rule.type === 'date') { %>
+      <input name="<%= name %>" type="date" value="<%= values[name] %>" required
+        min="0001-01-01" max="9999-12-31" aria-invalid="<%= !!errors[name] %>">
+    <% } else { %>
+      <input name="<%= name %>" type="number" value="<%= values[name] %>" required
+        min="<%= rule.min %>" max="<%= rule.max %>" step="any" aria-invalid="<%= !!errors[name] %>">
+    <% } %>
+    <% if (errors[name]) { %><small class="error"><%= errors[name] %></small><% } %>
+  </label>
+<% } %>

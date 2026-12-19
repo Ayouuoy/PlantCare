@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Plant Care</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="/">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+          <path d="M15 28C15 14 6 18 2 5Q15 3 16 17Q17 4 31 2C30 17 19 16 17 23V28Z"/>
+          <path d="M15 28Q12 18 3 18Q3 27 15 28Z"/>
+        </svg>
+        Plant Care
+      </a>
+      <nav>
+        <% for (const [name, path] of Object.entries({ Home: '/', Plants: '/plants', Calculator: '/calculator', About: '/about' })) { %>
+          <a href="<%= path %>" <% if (active === name) { %>aria-current="page"<% } %>><%= name %></a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">

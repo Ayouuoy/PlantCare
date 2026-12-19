@@ -1,0 +1,10 @@
+<%- include('partials/header', { title: 'Error ' + status, active: '' }) %>
+<section class="narrow">
+  <h1>Error <%= status %></h1>
+  <p><%= message %></p>
+  <% for (const [key, error] of Object.entries(errors)) { %>
+    <p class="error"><%= key %> — <%= error %></p>
+  <% } %>
+  <a class="button" href="/plants">Back to plants</a>
+</section>
+<%- include('partials/footer') %>
