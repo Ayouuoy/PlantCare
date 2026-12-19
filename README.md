@@ -1,108 +1,109 @@
-# Plant Care
+# Plant Care and Smart Garden
 
-**Assignment 1 · Variant 22 · Plant Care and Smart Garden**
+Assignment 2 · Variant 22 · Zhumabay Aikyn
 
-Zhumabay Aikyn
-
-This Node.js service estimates the water per watering in millilitres and the interval in days. The HTML form and the JSON API use the same calculator. The project uses only built-in Node.js modules.
+A small plant journal built with Express 5 and EJS. Add plants, record watering dates and use the watering calculator from Assignment 1.
 
 ## Run locally
 
-Use Node.js 22 or newer with npm. Open a terminal in the folder containing `server.js`.
+Use Node.js 22 or later with npm. Run these commands in the project folder.
 
 ```sh
-npm install
+npm ci
 npm test
 npm start
 ```
 
-Open [localhost:3000](http://localhost:3000). For automatic restarts during development, use `npm run dev`. To change the port in PowerShell, set `$env:PORT = "4000"` before starting the server.
+Open [localhost:3000](http://localhost:3000). Set `PORT` to use a different port. For automatic restarts use `npm run dev`. Stop the server with Ctrl+C.
 
-## Watering rules
+Only Express and EJS are runtime dependencies. Supertest is a development dependency used with the built-in Node test runner. The tests use a temporary JSON file.
 
-| Plant type | Litres of water per litre of pot | Interval |
-| --- | ---: | ---: |
-| succulent | 0.05 | 14 days |
-| tropical | 0.15 | 3 days |
-| herb | 0.20 | 2 days |
+## HTML pages
 
-1. Multiply pot volume by the plant rate and by 1,000 to get millilitres.
-2. Add 10% of the base amount for each complete 5 °C above 20 °C. For example, 24.9 °C adds nothing, 25 °C adds 10% and 30 °C adds 20%. Round the final amount to two decimal places at most.
-3. If an outdoor plant expects rain, skip watering and check again in one day. Rain has no effect indoors.
+| Method | Path | Purpose | Status |
+| --- | --- | --- | --- |
+| GET | `/` | Home and navigation | 200 |
+| GET | `/plants` | Browse, search, filter, sort and page through plants | 200, 400 |
+| GET | `/plants/new` | Blank form | 200 |
+| POST | `/plants` | Create and redirect to details | 303, 400, 409 |
+| GET | `/plants/:id` | Plant details | 200, 404 |
+| GET | `/plants/:id/edit` | Filled form | 200, 404 |
+| POST | `/plants/:id` | Update and redirect to details | 303, 400, 404, 409 |
+| POST | `/plants/:id/delete` | Confirm in the browser, delete and redirect to the list | 303, 404 |
+| GET | `/calculator` | Watering form and result | 200, 400 |
+| GET | `/about` | Author and variant | 200 |
 
-For a 2 L tropical plant indoors at 25 °C, the calculation is `2 × 0.15 × 1000 × 1.10 = 330 mL` every 3 days.
+Successful writes redirect with `?msg=created`, `?msg=updated` or `?msg=deleted`. Refreshing the destination repeats a GET.
 
-The variant specifies the rates and weather rules. I chose the intervals in the table, the one-day rain check, the input limits below and three result labels because the card leaves them open. The categories are `normal` for the base amount, `extra` for a temperature increase and `skip` for outdoor rain. A skipped watering returns 0 mL. Its interval is the time until the next check.
+## Read-only API
 
-## Input
+| Method | Path | Returns | Status |
+| --- | --- | --- | --- |
+| GET | `/api/plants` | Array of plants | 200, 400 |
+| GET | `/api/plants/:id` | One plant by UUID | 200, 404 |
+| GET | `/api/calculate` | Input, watering result and calculation time | 200, 400 |
 
-All five fields are required. The API uses the same names as the form.
+Import [the six sample requests](Plant-Care-A2.postman_collection.json) in Postman using **Import**. Start the local server, open a request and click **Send**. The sample for Olive uses her original seed ID. If you delete that record, use another ID from the list.
 
-| Field | Accepted values |
+### List parameters
+
+The HTML and JSON lists use the same filters. Try [indoor plants ordered by last watering](http://localhost:3000/plants?location=indoor&sort=lastWateredAt&order=desc&limit=4) or [search the API for fern](http://localhost:3000/api/plants?q=fern).
+
+| Parameter | Accepted values |
 | --- | --- |
-| `potVolumeL` | 0.01 to 1000 L, including decimals |
-| `plantType` | `succulent`, `tropical`, `herb` |
-| `temperature` | −50 to 60 °C, including decimals |
-| `location` | `indoor`, `outdoor` |
-| `rainExpected` | `yes`, `no` |
+| `q` | Up to 100 characters. Case-insensitive search across nickname, species, location and sunlight |
+| `location` | `indoor`, `outdoor` or empty for both |
+| `sort` | `nickname` (default), `species`, `potVolumeL`, `lastWateredAt` |
+| `order` | `asc` (default) or `desc` |
+| `page` | Integer from 1 to 100000, default 1 |
+| `limit` | Integer from 1 to 100. HTML shows six per page by default. The API returns all matches unless page or limit is supplied. |
 
-## Routes
+## Data and business rule
 
-| Method | Path | Response |
-| --- | --- | --- |
-| GET | `/` | 200 HTML form |
-| GET | `/style.css` | 200 CSS |
-| GET | `/watering.jpg` | 200 JPEG photo |
-| POST | `/calculate` | URL-encoded form to 200 HTML result, 400 form with errors, or 413 above 10,240 bytes |
-| GET | `/api/calculate` | Five query fields to 200 JSON with input, result and calculatedAt, or 400 with all field errors |
-| GET | `/api/history?limit=10` | 200 JSON array, newest first. Limit defaults to 20 and must be an integer from 1 to 100, otherwise 400 |
-| DELETE | `/api/history` | Clear history and return 204 with an empty body |
-| GET | `/api/history.csv` | 200 CSV download of the entire history |
-| GET | `/history` | 200 HTML showing the latest 10 calculations |
-| GET | `/about` | 200 HTML with the author and variant |
+`data/plants.json` starts with ten plants. Each has a UUID, creation and update timestamps, nickname (2–60 characters), species (2–100), location, pot volume (0.01–1000 L), last watering date (YYYY-MM-DD) and sunlight (low, medium or high). All six form fields are required.
 
-An unknown path returns 404. A known path with the wrong method returns 405 and the `Allow` header. API errors use JSON. Other errors use HTML.
+**Nicknames must be unique.** The validator trims surrounding spaces. The service compares nicknames without case and ignores the current record when editing. If Olive exists, creating another plant named olive returns **409 Conflict** with the submitted form. Invalid fields return **400** with all field messages.
 
-Both successful calculation routes append a record to `data/history.json`, including GET as required by A1. The server creates the file automatically. A promise queue serializes file access within one server process. A corrupted file causes a generic 500 response on history access or calculation. The server logs the underlying error and leaves the file intact.
+The repository reads and writes JSON with `fs/promises`. In one server process, a promise queue keeps each read, uniqueness check and write together. The file is replaced after the temporary file has been written.
 
-## Try the API
+## How a request works
 
-Paste this GET URL into Postman, then select **Send**.
+1. `server.js` starts the app exported by `app.js`. Parsers read forms and JSON. Static files come from `public/`.
+2. The logger registers a callback on `finish`. The router selects a handler by method and path. On ID routes, `loadItem` finds the plant or reports 404.
+3. `validate(schema)` checks form fields or query parameters. Both create and update use the plant schema from `lib/schemas.js`.
+4. The controller calls the plant service. The service applies business rules and uses the repository for storage. The controller renders EJS, returns JSON or redirects.
+5. Unmatched paths reach the 404 middleware. The final error handler chooses HTML or JSON. It logs unexpected errors and returns a generic 500 message.
 
-```text
-http://localhost:3000/api/calculate?potVolumeL=2&plantType=tropical&temperature=25&location=indoor&rainExpected=no
-```
+## Watering calculator
 
-To see server-side validation independently of the browser, run this command in PowerShell. The response should be 400 with both numerical errors.
+The original A1 function and tests are unchanged. The base rates per litre of pot volume are 50 mL for succulents, 150 mL for tropical plants and 200 mL for herbs. Add 10% of the base for every full 5 °C above 20 °C. The A1 intervals are 14, 3 and 2 days respectively. An outdoor plant with rain expected gets 0 mL and a reminder to check tomorrow.
 
-```powershell
-curl.exe -i -d "potVolumeL=0&plantType=succulent&temperature=72&location=outdoor&rainExpected=yes" http://localhost:3000/calculate
-```
-
-## Postman
-
-Import [Plant-Care-A1.postman_collection.json](Plant-Care-A1.postman_collection.json) in Postman and start the server on port 3000. Under **Collections → A1 - Plant Care**, open a request and select **Send**. Use **Preview** for HTML responses.
-
-The collection contains 12 requests. In Runner, deselect **Clear History** to keep the records. The remaining 11 requests run 14 checks, including the expected 400, 404, 405 and 413 responses. Expand **History** for a saved example of a 500 response from a separate test with a damaged history file.
-
-**Clear History** sends `DELETE /api/history` and removes all calculations. Run it only when you are ready to clear the file.
-
-## Photo
-
-[Watering a potted plant](https://unsplash.com/photos/a-woman-is-pouring-water-into-a-potted-plant-5TX1U_LpzOc) by [feey](https://unsplash.com/@feeypflanzen) on Unsplash. The JPEG is served locally.
+[Example calculation](http://localhost:3000/api/calculate?potVolumeL=2&plantType=tropical&temperature=25&location=indoor&rainExpected=no) gives 2 × 150 × 1.1 = 330 mL every three days.
 
 ## Screenshots
 
-### Form
-![Watering form with a tropical plant selected](screenshots/form.png)
+### List with filters
 
-[View the form on a 360 px phone screen](screenshots/mobile.png)
+![Indoor plants sorted by last watering, four per page](screenshots/list.png)
 
-### Result
-![330 mL every 3 days at 25 degrees](screenshots/result.png)
+### Invalid form
 
-### Validation error
-![HTTP 400 with both incorrect values retained](screenshots/error-400.png)
+Send the last request in the Postman collection to submit a negative volume without browser validation. The response keeps the entered values and displays the error.
 
+![400 response for a negative pot volume](screenshots/invalid.png)
 
+### Plant details
 
+![Details for Fern](screenshots/details.png)
+
+### Missing plant
+
+![404 for an unknown plant](screenshots/404.png)
+
+### Escaped nickname
+
+Create a plant with the nickname `<script>alert(1)</script>`. EJS inserts the nickname using `<%= %>`. The browser shows the literal text and no alert opens. The test suite checks the list, details and edit form.
+
+![Literal script text on the details page](screenshots/escaping.png)
+
+Photos by feey on Unsplash — [watering](https://unsplash.com/photos/a-woman-is-pouring-water-into-a-potted-plant-5TX1U_LpzOc) and [monstera](https://unsplash.com/photos/a-lush-green-monstera-plant-in-a-cream-pot-HRLvEf3gna8).

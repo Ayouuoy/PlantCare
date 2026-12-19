@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "Plant Care | A2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List indoor plants — 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/plants?location=indoor&sort=lastWateredAt&order=desc&page=1&limit=4",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "plants"
+          ],
+          "query": [
+            {
+              "key": "location",
+              "value": "indoor"
+            },
+            {
+              "key": "sort",
+              "value": "lastWateredAt"
+            },
+            {
+              "key": "order",
+              "value": "desc"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Find Olive by ID — 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/plants/310ed506-1c91-4379-877d-707d10980f51",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "plants",
+            "310ed506-1c91-4379-877d-707d10980f51"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Calculate watering — 200",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/calculate?potVolumeL=2&plantType=tropical&temperature=25&location=indoor&rainExpected=no",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "calculate"
+          ],
+          "query": [
+            {
+              "key": "potVolumeL",
+              "value": "2"
+            },
+            {
+              "key": "plantType",
+              "value": "tropical"
+            },
+            {
+              "key": "temperature",
+              "value": "25"
+            },
+            {
+              "key": "location",
+              "value": "indoor"
+            },
+            {
+              "key": "rainExpected",
+              "value": "no"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Invalid sort — 400",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/plants?sort=price",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "plants"
+          ],
+          "query": [
+            {
+              "key": "sort",
+              "value": "price"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Missing plant — 404",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/plants/not-found",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "plants",
+            "not-found"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Invalid create form — 400",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:3000/plants",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "plants"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "nickname",
+              "value": "Clover",
+              "type": "text"
+            },
+            {
+              "key": "species",
+              "value": "Oxalis triangularis",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "indoor",
+              "type": "text"
+            },
+            {
+              "key": "sunlight",
+              "value": "medium",
+              "type": "text"
+            },
+            {
+              "key": "potVolumeL",
+              "value": "-2",
+              "type": "text"
+            },
+            {
+              "key": "lastWateredAt",
+              "value": "2026-12-17",
+              "type": "text"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
